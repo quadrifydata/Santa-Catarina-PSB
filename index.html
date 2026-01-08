@@ -1,0 +1,1435 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Distribuição de Cadeiras - Santa Catarina (Deputado Federal)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px 40px;
+            background-color: #020617;
+            color: #e5e7eb;
+        }
+        h1 {
+            text-align: center;
+            color: #f9fafb;
+        }
+        h2 {
+            margin-top: 40px;
+            color: #e5e7eb;
+        }
+        p.info {
+            font-size: 14px;
+            color: #cbd5f5;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            background-color: #020617;
+            color: #e5e7eb;
+        }
+        th, td {
+            border: 1px solid #1f2937;
+            padding: 6px 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #111827;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #030712;
+        }
+        .flex-lists {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .list-box {
+            flex: 1;
+            background-color: #020617;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .list-box h3 {
+            text-align: center;
+            margin-top: 0;
+            color: #e5e7eb;
+        }
+        .list-subbox {
+            margin-top: 8px;
+        }
+        .list-subbox h4 {
+            margin: 6px 0;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+        .cand-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-radius: 6px;
+            border: 1px solid #1f2937;
+            background: #020617;
+            min-height: 80px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+        .cand-list li {
+            padding: 6px 10px;
+            border-bottom: 1px solid #111827;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cand-list li:hover {
+            background-color: #111827;
+        }
+        .cand-indio {
+            font-weight: 600;
+        }
+        .indio-badge {
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid #22c55e;
+            font-size: 11px;
+            color: #bbf7d0;
+            background: rgba(34, 197, 94, 0.08);
+            white-space: nowrap;
+        }
+        .chart-container {
+            margin-top: 40px;
+            text-align: center;
+            background-color: #020617;
+            border-radius: 10px;
+            padding: 16px 18px;
+            border: 1px solid #1f2937;
+        }
+        #chart-interativo, #chart-dinheiro {
+            max-width: 100%;
+        }
+        .highlight-box {
+            margin-top: 24px;
+            margin-bottom: 8px;
+            padding: 16px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1px solid #38bdf8;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .highlight-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #93c5fd;
+        }
+        .highlight-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f9fafb;
+            padding: 2px 10px;
+            border-radius: 8px;
+            border: 2px solid #38bdf8;
+            display: inline-block;
+        }
+        .highlight-percent {
+            font-size: 18px;
+            margin-left: 2px;
+        }
+        .methodology-box {
+            margin-top: 8px;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background-color: #020617;
+            border: 1px dashed #4b5563;
+            color: #9ca3af;
+            font-size: 13px;
+            max-width: 800px;
+        }
+        .methodology-box strong {
+            color: #e5e7eb;
+        }
+        .status-eleito {
+            border-left: 3px solid #22c55e;
+        }
+        .status-nao-eleito {
+            border-left: 3px solid #f97316;
+        }
+        .badge-row {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Distribuição de Cadeiras - Santa Catarina (Deputado Federal)</h1>
+
+<p class="info">
+    Total de votos válidos (nominais + legenda): <strong>3.969.848.0</strong><br>
+    Número de cadeiras: <strong>16</strong><br>
+    Quociente Eleitoral (QE) – regras de 2026: <strong>248115</strong><br>
+    Limiar da última cadeira (cenário base, regras 2026): 
+    <strong>185.454,00</strong>
+</p>
+
+<div class="highlight-box">
+    <div class="highlight-label">Expectativa de cadeira</div>
+    <div class="highlight-value">0,01<span class="highlight-percent"></span></div>
+</div>
+
+<div class="methodology-box">
+    <strong>Como calculamos a expectativa de cadeiras?</strong><br>
+    A expectativa de cadeiras é estimada por um modelo de inteligência artificial treinado com
+    séries históricas desde 2012. Sempre que os dados estão disponíveis, o modelo considera, para
+    cada partido e município, informações como: número de filiados por município e estado, recursos de
+    campanha e de organizações partidárias, votos para vereador, prefeito, deputado estadual,
+    deputado federal, governador e presidente, além da estrutura organizativa do partido em cada
+    cidade. <br><br>
+    A partir dessa base histórica (2012 em diante) e das condições atuais do partido em cada
+    município e estado, o modelo projeta o desempenho esperado nas eleições de 2026 para deputado federal
+    e, com isso, estima o número de cadeiras esperado para cada agremiação.
+</div>
+
+<h2>Distribuição de Cadeiras – Regras de 2026</h2>
+<p class="info">
+    Todas as agremiações participam da distribuição das sobras, independentemente de atingirem 80% do quociente eleitoral.
+    A tabela abaixo mostra a configuração de cadeiras sob as regras de 2026.
+</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Agremiação</th>
+      <th>Votos</th>
+      <th>QP</th>
+      <th>Sobras</th>
+      <th>Cadeiras</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PL</td>
+      <td>962053.0</td>
+      <td>3</td>
+      <td>2</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>PT/PCDOB/PV</td>
+      <td>524433.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>PP/UNIÃO</td>
+      <td>488750.0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>MDB</td>
+      <td>415237.0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>PSD</td>
+      <td>391429.0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>PSDB/CIDADANIA</td>
+      <td>273775.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>NOVO</td>
+      <td>243668.0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>PODE</td>
+      <td>185454.0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>REPUBLICANOS</td>
+      <td>120494.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PATRIOTA</td>
+      <td>71669.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PSB</td>
+      <td>63485.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PSOL/REDE</td>
+      <td>62820.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PTB</td>
+      <td>62709.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PSC</td>
+      <td>35820.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PDT</td>
+      <td>31296.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>AVANTE</td>
+      <td>12509.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>SOLIDARIEDADE</td>
+      <td>10955.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PROS</td>
+      <td>4679.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>UP</td>
+      <td>3548.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PRTB</td>
+      <td>2503.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>DC</td>
+      <td>1490.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PSTU</td>
+      <td>1072.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>PCO</td>
+      <td>0.0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Simulador de Migração de Candidatos – PSB (dados de 2022 / Santa Catarina / Dep. Federal)</h2>
+<p class="info">
+    As listas abaixo separam os candidatos por partido (PSB / outros) e por resultado da eleição (eleitos / não eleitos). <br>
+    • Clique em um candidato do PSB para simulá-lo saindo do PSB. <br>
+    • Clique em um candidato dos demais partidos para simulá-lo entrando no PSB. <br>
+    O gráfico logo abaixo mostra como isso altera os votos totais de cada agremiação e
+    quantos votos ainda faltam para conquistar a última cadeira, mantendo o número total de cadeiras em 16.
+</p>
+
+<div class="flex-lists">
+    <div class="list-box">
+        <h3>PSB</h3>
+        <div class="list-subbox">
+            <h4>Eleitos</h4>
+            <ul id="lista-psb-eleitos" class="cand-list"></ul>
+        </div>
+        <div class="list-subbox">
+            <h4>Não eleitos</h4>
+            <ul id="lista-psb-nao-eleitos" class="cand-list"></ul>
+        </div>
+    </div>
+
+    <div class="list-box">
+        <h3>Outros partidos</h3>
+        <div class="list-subbox">
+            <h4>Eleitos</h4>
+            <ul id="lista-outros-eleitos" class="cand-list"></ul>
+        </div>
+        <div class="list-subbox">
+            <h4>Não eleitos</h4>
+            <ul id="lista-outros-nao-eleitos" class="cand-list"></ul>
+        </div>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h2>Regras de 2026 – Votos atuais e votos necessários para tomar a última cadeira (após migrações)</h2>
+    <canvas id="chart-interativo" height="120"></canvas>
+    <p class="info">
+        Barras azuis representam os votos atuais de cada agremiação (já considerando as migrações de candidatos).<br>
+        Em laranja, os votos adicionais necessários para que cada agremiação tome a última cadeira
+        na configuração atual. <br>
+        O rótulo <span style="border:2px solid red; padding:2px 4px; border-radius:4px;">PSB</span>
+        aparece destacado no eixo horizontal.
+    </p>
+</div>
+
+<div class="chart-container">
+    <h2>Impacto financeiro no Fundo Partidário – PSB · Santa Catarina</h2>
+    <canvas id="chart-dinheiro" height="90"></canvas>
+    <p class="info">
+        A primeira barra mostra os recursos estimados gerados pelos votos atuais do PSB
+        (votos de 2022 × R$ 10,66 por voto). A segunda barra mostra como esse valor mudaria
+        após as migrações simuladas de candidatos.
+    </p>
+</div>
+
+<!-- MODAL DE DETALHES -->
+<div id="indio-modal-overlay" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.8);
+    z-index:9999;
+    align-items:center;
+    justify-content:center;
+">
+  <div id="indio-modal" style="
+      background:#020617;
+      border-radius:12px;
+      border:1px solid #4b5563;
+      padding:18px 20px;
+      max-width:520px;
+      width:90%;
+      color:#e5e7eb;
+      box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  ">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="indio-nome" style="margin:0; font-size:18px;"></h3>
+      <button id="indio-fechar" style="
+          background:transparent;
+          border:none;
+          color:#9ca3af;
+          font-size:18px;
+          cursor:pointer;
+      ">✕</button>
+    </div>
+    <div style="font-size:13px; color:#d1d5db;">
+      <p><strong>Estado:</strong> <span id="indio-estado"></span></p>
+      <p><strong>Votos:</strong> <span id="indio-votos"></span></p>
+      <p><strong>Partido:</strong> <span id="indio-partido"></span></p>
+      <p><strong>Partido atual:</strong> <span id="indio-partido-atual"></span></p>
+      <p><strong>Perfil no Instagram:</strong> <span id="indio-instagram"></span></p>
+      <p><strong>Seguidores no Instagram:</strong> <span id="indio-seguidores"></span></p>
+      <p><strong>Cargo na Estadual:</strong> <span id="indio-estadual"></span></p>
+      <p><strong>Cargo na Municipal:</strong> <span id="indio-municipal"></span></p>
+      <p><strong>Recursos necessários:</strong> <span id="indio-recursos"></span></p>
+      <p><strong>Posição no partido (última eleição):</strong> <span id="indio-posicao"></span></p>
+      <p><strong>Votos por real:</strong> <span id="indio-votos-por-real"></span></p>
+      <p><strong>Conflitos internos:</strong> <span id="indio-conflitos"></span></p>
+      <p><strong>Cargo:</strong> <span id="indio-cargo"></span></p>
+      <p><strong>Situação:</strong> <span id="indio-situacao"></span></p>
+      <p><strong>Município:</strong> <span id="indio-municipio"></span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+    const partidosLabels = ["PL", "PT/PCDOB/PV", "PP/UNIÃO", "MDB", "PSD", "PSDB/CIDADANIA", "NOVO", "PODE", "REPUBLICANOS", "PATRIOTA", "PSB", "PSOL/REDE", "PTB", "PSC", "PDT", "AVANTE", "SOLIDARIEDADE", "PROS", "UP", "PRTB", "DC", "PSTU", "PCO"];
+    const votosBase      = [962053, 524433, 488750, 415237, 391429, 273775, 243668, 185454, 120494, 71669, 63485, 62820, 62709, 35820, 31296, 12509, 10955, 4679, 3548, 2503, 1490, 1072, 0];
+    const candidatosRaw  = [{"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "ALEXANDRE NUNES DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 855, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "AMARILDO SPERANDIO DE BAIRROS", "QT_VOTOS_NOMINAIS_VALIDOS": 1808, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "CLAUDIO WESLEY DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 2392, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "DIANA SILVA DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 1039, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "FELIPE DETZ", "QT_VOTOS_NOMINAIS_VALIDOS": 815, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "IRIS CARLA MARGARIDO PINTO BOTELHO", "QT_VOTOS_NOMINAIS_VALIDOS": 64, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "IZAIAS DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 788, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "JONAS DE MATOS SOMBRIO", "QT_VOTOS_NOMINAIS_VALIDOS": 1048, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "JOSÉ ALTAIR PESCHISKI", "QT_VOTOS_NOMINAIS_VALIDOS": 1866, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "MARISA RICARDO DO NASCIMENTO AFONSO", "QT_VOTOS_NOMINAIS_VALIDOS": 92, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "SADI MIGUEL RIBEIRO", "QT_VOTOS_NOMINAIS_VALIDOS": 882, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "AVANTE", "NM_CANDIDATO": "SAMANTA DE BORBA RICHARTZ", "QT_VOTOS_NOMINAIS_VALIDOS": 562, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "AVANTE"}, {"SG_PARTIDO": "CIDADANIA", "NM_CANDIDATO": "ARLENE MARA MICOSKI DE PAULA", "QT_VOTOS_NOMINAIS_VALIDOS": 181, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "CIDADANIA", "NM_CANDIDATO": "CARMEN EMÍLIA BONFÁ ZANOTTO", "QT_VOTOS_NOMINAIS_VALIDOS": 130138, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "CIDADANIA", "NM_CANDIDATO": "JUAREZ SOARES", "QT_VOTOS_NOMINAIS_VALIDOS": 1173, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "CIDADANIA", "NM_CANDIDATO": "SERGIO DE GIACOMETTI", "QT_VOTOS_NOMINAIS_VALIDOS": 1650, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "DC", "NM_CANDIDATO": "DANIEL SILVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 787, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "DC"}, {"SG_PARTIDO": "DC", "NM_CANDIDATO": "GECIMARA KRIEGER GODOI", "QT_VOTOS_NOMINAIS_VALIDOS": 104, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "DC"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "ADA LILI FARACO DE LUCA", "QT_VOTOS_NOMINAIS_VALIDOS": 26797, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "ANELI DACAS FRANZMANN", "QT_VOTOS_NOMINAIS_VALIDOS": 1894, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "CARLOS ALBERTO CHIODINI", "QT_VOTOS_NOMINAIS_VALIDOS": 80089, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "CILÇO LUIZ RUFINO DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 1320, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "CLAUDIO NEI ARAGÃO", "QT_VOTOS_NOMINAIS_VALIDOS": 8878, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "CÉLIA INOCÊNCIA DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 628, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "DEIVIS DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 4384, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "JOSUE PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 4786, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "LEANDRO SORGATO", "QT_VOTOS_NOMINAIS_VALIDOS": 38605, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "LUIZ FERNANDO CARDOSO", "QT_VOTOS_NOMINAIS_VALIDOS": 59043, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "MARA REGINA ALVARENGA DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 979, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "MARCELO ACHUTTI", "QT_VOTOS_NOMINAIS_VALIDOS": 4948, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "RAFAEL PEZENTI", "QT_VOTOS_NOMINAIS_VALIDOS": 68208, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "SIMONI MERCIA MERSCH NONES", "QT_VOTOS_NOMINAIS_VALIDOS": 5534, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "SONIA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 913, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "MDB", "NM_CANDIDATO": "VALDIR VITAL COBALCHINI", "QT_VOTOS_NOMINAIS_VALIDOS": 98124, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "MDB"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "BRUNO ANDRÉ DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 86568, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "DANIEL LUTZ", "QT_VOTOS_NOMINAIS_VALIDOS": 2784, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "DANIELE ROSANE PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 835, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "DJESSICA BARBOSA", "QT_VOTOS_NOMINAIS_VALIDOS": 7635, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "GILSON MARQUES VIEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 87894, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "GLENDA SILVA DOS SANTOS GERBER", "QT_VOTOS_NOMINAIS_VALIDOS": 2225, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "KYM WESTPHAL LOCKS", "QT_VOTOS_NOMINAIS_VALIDOS": 1294, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "MARC GOMES DE CARVALHO", "QT_VOTOS_NOMINAIS_VALIDOS": 1503, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "MARIA DEL MAR SOLBAS LOPEZ", "QT_VOTOS_NOMINAIS_VALIDOS": 1605, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "MATEUS PEREIRA GAZOLA", "QT_VOTOS_NOMINAIS_VALIDOS": 4421, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "SEBASTIÃO SANTO PRESTES FROES", "QT_VOTOS_NOMINAIS_VALIDOS": 1989, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "TÂNIA CRISTINA DUARTE HARADA", "QT_VOTOS_NOMINAIS_VALIDOS": 35866, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "NOVO", "NM_CANDIDATO": "VALCIR MATIELLO", "QT_VOTOS_NOMINAIS_VALIDOS": 872, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "NOVO"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ADRIANO JUNKES", "QT_VOTOS_NOMINAIS_VALIDOS": 1956, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ALCIDES ALVES DE ANDRADE NETO", "QT_VOTOS_NOMINAIS_VALIDOS": 5575, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ANDREIA DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 241, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ARLENE TERESINHA FERRARI GRAF", "QT_VOTOS_NOMINAIS_VALIDOS": 6341, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ERIELBER VIEIRA DE SA", "QT_VOTOS_NOMINAIS_VALIDOS": 23757, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "ESILDE BORGES", "QT_VOTOS_NOMINAIS_VALIDOS": 311, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "FABIANE BELARMINO", "QT_VOTOS_NOMINAIS_VALIDOS": 471, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "FABIO ALEXANDRE DALONSO", "QT_VOTOS_NOMINAIS_VALIDOS": 6150, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "FERNANDO ARGILAR BEILFUSS", "QT_VOTOS_NOMINAIS_VALIDOS": 7128, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "GILIARDI DORN", "QT_VOTOS_NOMINAIS_VALIDOS": 302, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "JOSÉ DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 6514, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "MARCIO REIS", "QT_VOTOS_NOMINAIS_VALIDOS": 596, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "MARIA TERESINHA DE AGUIAR COSTA SCAINI", "QT_VOTOS_NOMINAIS_VALIDOS": 1131, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "MICHELLE SCHWANKE", "QT_VOTOS_NOMINAIS_VALIDOS": 978, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "PATRICK PIERRE DAUER", "QT_VOTOS_NOMINAIS_VALIDOS": 3801, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PATRIOTA", "NM_CANDIDATO": "SAULO PINTO SABATINI", "QT_VOTOS_NOMINAIS_VALIDOS": 5169, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PATRIOTA"}, {"SG_PARTIDO": "PC do B", "NM_CANDIDATO": "GIOVANA VITO MONDARDO", "QT_VOTOS_NOMINAIS_VALIDOS": 38862, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PC do B", "NM_CANDIDATO": "LUIZ SÉRGIO FLORES LINO", "QT_VOTOS_NOMINAIS_VALIDOS": 114, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "ADILSON DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 5036, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "ALCIONE MANOEL VIEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 1052, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "ALLAN MÜLLER SCHROEDER", "QT_VOTOS_NOMINAIS_VALIDOS": 5859, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "CARLOS ROGÉRIO DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 531, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "DIEGO ROSA PIRES", "QT_VOTOS_NOMINAIS_VALIDOS": 5058, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "ERVINO RIBEIRO MACEDO", "QT_VOTOS_NOMINAIS_VALIDOS": 1159, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "FRANCIELE ÀGATA CAMPOS DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 498, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "GILBERTO ALVES DO AMARAL", "QT_VOTOS_NOMINAIS_VALIDOS": 503, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "JORDANA VANESSA SAGE", "QT_VOTOS_NOMINAIS_VALIDOS": 1198, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "MARCO ANTONIO BUZZI", "QT_VOTOS_NOMINAIS_VALIDOS": 1281, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "ROSANE DOSTAL XAVIER", "QT_VOTOS_NOMINAIS_VALIDOS": 331, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PDT", "NM_CANDIDATO": "SOLANGE DOS PRAZERES SOUZA ANTUNES", "QT_VOTOS_NOMINAIS_VALIDOS": 387, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PDT"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "ADEMAR RODRIGUES MEIRELES", "QT_VOTOS_NOMINAIS_VALIDOS": 14747, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "ARI RABAIOLLI", "QT_VOTOS_NOMINAIS_VALIDOS": 32601, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "CAROLINE RODRIGUES DE TONI", "QT_VOTOS_NOMINAIS_VALIDOS": 227632, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "DANIEL COSTA DE FREITAS", "QT_VOTOS_NOMINAIS_VALIDOS": 108001, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "DANIELA CRISTINA REINEHR", "QT_VOTOS_NOMINAIS_VALIDOS": 84631, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "DORILDA KEMER DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 3658, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "JOAO PAULO FERNANDES DE SOUSA", "QT_VOTOS_NOMINAIS_VALIDOS": 2505, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "JORGE GOETTEN DE LIMA", "QT_VOTOS_NOMINAIS_VALIDOS": 159339, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "JULIA PEDROSO ZANATTA", "QT_VOTOS_NOMINAIS_VALIDOS": 111588, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "LUIZ ARMANDO SCHROEDER REIS", "QT_VOTOS_NOMINAIS_VALIDOS": 55924, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "MAIKON DA COSTA", "QT_VOTOS_NOMINAIS_VALIDOS": 4910, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "MARCOS ANTONIO PEREIRA GOMES", "QT_VOTOS_NOMINAIS_VALIDOS": 71140, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "MARIO AFONSO FILHO E MALUF", "QT_VOTOS_NOMINAIS_VALIDOS": 1108, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "PATRICIA LISBOA SANTOS MAIA", "QT_VOTOS_NOMINAIS_VALIDOS": 879, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PL", "NM_CANDIDATO": "VALDIR COLATTO", "QT_VOTOS_NOMINAIS_VALIDOS": 44494, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PL"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "ADRIANO PIVOTTO", "QT_VOTOS_NOMINAIS_VALIDOS": 8414, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "ANDRE ROSS ESPEZIM DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 15345, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "CARLOS ALBERTO KITA XAVIER", "QT_VOTOS_NOMINAIS_VALIDOS": 7097, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "CLAUDETE GHELLER MATHIAS", "QT_VOTOS_NOMINAIS_VALIDOS": 13359, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "CLAYTON LUIS BATSCHAUER", "QT_VOTOS_NOMINAIS_VALIDOS": 5000, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "KARINE RAFAEL DA ROSA", "QT_VOTOS_NOMINAIS_VALIDOS": 329, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "MARCOS AUGUSTO KURTZ", "QT_VOTOS_NOMINAIS_VALIDOS": 10733, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "MARIEL DE CARVALHO COELHO GRANDO", "QT_VOTOS_NOMINAIS_VALIDOS": 267, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "NATHAN BUSNELLO MOREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 2123, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "NORMA PETERMANN PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 18557, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "ODILMAR DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 2296, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "PAULO RODRIGO SESTREM", "QT_VOTOS_NOMINAIS_VALIDOS": 7697, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "RODRIGO COELHO", "QT_VOTOS_NOMINAIS_VALIDOS": 57779, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "ROSINEI DE SOUZA HORÁCIO", "QT_VOTOS_NOMINAIS_VALIDOS": 22265, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "SAMUEL FRANK CHANG", "QT_VOTOS_NOMINAIS_VALIDOS": 9665, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PODE", "NM_CANDIDATO": "SANDRA LÚCIA AMORIM", "QT_VOTOS_NOMINAIS_VALIDOS": 745, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PODE"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "ALESSANDRO ANDRÉ MOREIRA SIMAS", "QT_VOTOS_NOMINAIS_VALIDOS": 21200, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "ANAPAULA CARNEIRO FLORA", "QT_VOTOS_NOMINAIS_VALIDOS": 517, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "ANDERSON LUZ DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 5088, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "ANGELA REGINA HEINZEN AMIN HELOU", "QT_VOTOS_NOMINAIS_VALIDOS": 38428, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "CRISTOFI SANT ANA", "QT_VOTOS_NOMINAIS_VALIDOS": 1176, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "EDUARDO DIETRICH ZIMMERMANN", "QT_VOTOS_NOMINAIS_VALIDOS": 1986, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "EVANDRO LUIZ BERTO", "QT_VOTOS_NOMINAIS_VALIDOS": 5875, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "FRANCIELE GIANELLO", "QT_VOTOS_NOMINAIS_VALIDOS": 672, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "ITAMAR ANTONIO AGNOLETTO", "QT_VOTOS_NOMINAIS_VALIDOS": 8315, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "JAYANA NICARETTA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 15928, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "JEANINE CRISTINA DO NASCIMENTO", "QT_VOTOS_NOMINAIS_VALIDOS": 835, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "JOÃO ALBERTO PIZZOLATTI NETO", "QT_VOTOS_NOMINAIS_VALIDOS": 28195, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "MARILISE SCHMIDT MARTINEZ", "QT_VOTOS_NOMINAIS_VALIDOS": 1277, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "NELSON TRENTINI", "QT_VOTOS_NOMINAIS_VALIDOS": 4747, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "SILVIA MARIA ALVES DA SILVA DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 1041, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "SILVIO DREVECK", "QT_VOTOS_NOMINAIS_VALIDOS": 45543, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PP", "NM_CANDIDATO": "VALMIR FRANCISCO COMIN", "QT_VOTOS_NOMINAIS_VALIDOS": 21766, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "ARTHUR CIURILLI", "QT_VOTOS_NOMINAIS_VALIDOS": 210, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "CRISTIANE ALVES CONCEIÇÃO", "QT_VOTOS_NOMINAIS_VALIDOS": 55, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "EDUARDO REMUS CIDREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 250, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "JEFERSON DA ROCHA", "QT_VOTOS_NOMINAIS_VALIDOS": 2430, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "LEANDRO RIBEIRO MACIEL", "QT_VOTOS_NOMINAIS_VALIDOS": 165, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "LUIZ EDUARDO KOSLOVSKI SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 1008, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "MAIARA CARVALHO DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 10, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "NARA MARIA ORENCO FÁVERO", "QT_VOTOS_NOMINAIS_VALIDOS": 37, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "SERGIO MAZZOLA", "QT_VOTOS_NOMINAIS_VALIDOS": 187, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PROS", "NM_CANDIDATO": "ÂNGELO WEBER BIZZI", "QT_VOTOS_NOMINAIS_VALIDOS": 29, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PROS"}, {"SG_PARTIDO": "PRTB", "NM_CANDIDATO": "ALEXANDRE SILVA DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 113, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PRTB"}, {"SG_PARTIDO": "PRTB", "NM_CANDIDATO": "JOEL SCHMIDT", "QT_VOTOS_NOMINAIS_VALIDOS": 1270, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PRTB"}, {"SG_PARTIDO": "PRTB", "NM_CANDIDATO": "SUELEN SANTANA DE LIMA BARBOSA", "QT_VOTOS_NOMINAIS_VALIDOS": 755, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PRTB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "ALEX SANDER BRISTOT DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 1648, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "ANA MARIA DIAS DA COSTA", "QT_VOTOS_NOMINAIS_VALIDOS": 1985, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "ANICELSO FRANCISCHETTO", "QT_VOTOS_NOMINAIS_VALIDOS": 1898, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "ANIZIO DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 2670, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "ANTÔNIO CARLOS DA SILVEIRA JUNIOR", "QT_VOTOS_NOMINAIS_VALIDOS": 5202, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "CLAUDIA MARIA BUS", "QT_VOTOS_NOMINAIS_VALIDOS": 2284, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "CLAUDIO ANTONIO VIGNATTI", "QT_VOTOS_NOMINAIS_VALIDOS": 24338, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "CLEOMAR DEFAVERI", "QT_VOTOS_NOMINAIS_VALIDOS": 396, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "DJALMA VANDO BERGER", "QT_VOTOS_NOMINAIS_VALIDOS": 11469, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "JOSE CLEMIR SPINELLI", "QT_VOTOS_NOMINAIS_VALIDOS": 437, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "JUSSANDRA DUTRA LOPEZTHAMBOURINDEGUY", "QT_VOTOS_NOMINAIS_VALIDOS": 580, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "LUCIANA SOBOTA", "QT_VOTOS_NOMINAIS_VALIDOS": 577, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "LUIZ ANTONIO DE CAMPOS", "QT_VOTOS_NOMINAIS_VALIDOS": 2334, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "RAMON FELIPE DE LIMA", "QT_VOTOS_NOMINAIS_VALIDOS": 551, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "RAQUEL RONISE ALVES", "QT_VOTOS_NOMINAIS_VALIDOS": 507, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "SANDRA FEUSER", "QT_VOTOS_NOMINAIS_VALIDOS": 2969, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSB", "NM_CANDIDATO": "VALMOR JUVENAL PACHER", "QT_VOTOS_NOMINAIS_VALIDOS": 445, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSB"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "ANA PAULA SCHUTZ SANTANA", "QT_VOTOS_NOMINAIS_VALIDOS": 376, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "CARLOS EDUARDO PRADO COSTA", "QT_VOTOS_NOMINAIS_VALIDOS": 2656, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "DIRLEY CORRÊA NUNES", "QT_VOTOS_NOMINAIS_VALIDOS": 1658, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "EVALDO JOÃO JUNCKES", "QT_VOTOS_NOMINAIS_VALIDOS": 1509, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "FRANCISCO NURMBERG", "QT_VOTOS_NOMINAIS_VALIDOS": 421, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "GAMALIEL BORGES", "QT_VOTOS_NOMINAIS_VALIDOS": 577, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "JOSÉ NILO VALLE", "QT_VOTOS_NOMINAIS_VALIDOS": 608, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "JUCIMAR MATEUS KRAICZK", "QT_VOTOS_NOMINAIS_VALIDOS": 148, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "LEONICE LIMA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 325, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "MARA REGINA DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 519, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "MARCELO WERNER", "QT_VOTOS_NOMINAIS_VALIDOS": 23026, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "MERI NELSA LIESCH BRUNO", "QT_VOTOS_NOMINAIS_VALIDOS": 290, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "PATRÍCIA KLEIN", "QT_VOTOS_NOMINAIS_VALIDOS": 2280, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSC", "NM_CANDIDATO": "RONEI JOSÉ DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 560, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSC"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "AGNELO SANDINI MIRANDA", "QT_VOTOS_NOMINAIS_VALIDOS": 3288, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "DANIELLE AUDREY ANTUNES", "QT_VOTOS_NOMINAIS_VALIDOS": 304, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "DARCI DE MATOS", "QT_VOTOS_NOMINAIS_VALIDOS": 57565, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "EDENICE DA CRUZ FRAGA", "QT_VOTOS_NOMINAIS_VALIDOS": 2353, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "EFRAIM TINOCO DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 210, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "HÉLIO FRANCISCO DA COSTA", "QT_VOTOS_NOMINAIS_VALIDOS": 18571, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "ISMAEL DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 110531, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "MARLENE FENGLER", "QT_VOTOS_NOMINAIS_VALIDOS": 54896, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "OTILIA CLAUDETE ROCHA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 1697, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "PAULO JOSÉ CUNHA", "QT_VOTOS_NOMINAIS_VALIDOS": 17918, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "PAULO ROBERTO BARRETO BORNHAUSEN", "QT_VOTOS_NOMINAIS_VALIDOS": 40973, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "RICARDO ZANATTA GUIDI", "QT_VOTOS_NOMINAIS_VALIDOS": 74066, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSD", "NM_CANDIDATO": "RUTE FREITAS DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 2170, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSD"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "ERICA KRAMEL PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 417, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "EVANDRO EREDES DOS NAVEGANTES", "QT_VOTOS_NOMINAIS_VALIDOS": 9760, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "FABIANO FRANCISCO CAITANO", "QT_VOTOS_NOMINAIS_VALIDOS": 16995, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "FLAVIO AUGUSTO FERRI MOLINARI", "QT_VOTOS_NOMINAIS_VALIDOS": 6286, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "GEOVANIA DE SA", "QT_VOTOS_NOMINAIS_VALIDOS": 84454, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "JOAO VICTOR PEREIRA ZABOTI", "QT_VOTOS_NOMINAIS_VALIDOS": 4301, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "MILTON ANTONIO DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 3565, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "RENATA BULHÕES BAPTISTA", "QT_VOTOS_NOMINAIS_VALIDOS": 516, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSDB", "NM_CANDIDATO": "SYLVIO JOÃO ZIMMERMANN NETO", "QT_VOTOS_NOMINAIS_VALIDOS": 7506, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSDB/CIDADANIA"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "DAUDT SOUZA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 370, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "EUNICE ANTUNES", "QT_VOTOS_NOMINAIS_VALIDOS": 35215, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "FÁBIO SILVEIRA DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 331, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "KÁTIA MARIA COSTA", "QT_VOTOS_NOMINAIS_VALIDOS": 895, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "LEONEL DAVID JESUS CAMASÃO", "QT_VOTOS_NOMINAIS_VALIDOS": 12714, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "MARIANA SOUZA HREISEMNOU", "QT_VOTOS_NOMINAIS_VALIDOS": 1775, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "MAURICIO MULINARI", "QT_VOTOS_NOMINAIS_VALIDOS": 3125, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "TEREZINHA APARECIDA PAZ", "QT_VOTOS_NOMINAIS_VALIDOS": 149, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "THIAGO HERMANIS MEDEIROS CARDOSO", "QT_VOTOS_NOMINAIS_VALIDOS": 410, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "VICTOR DELLA GIUSTINA GASPODINI", "QT_VOTOS_NOMINAIS_VALIDOS": 1305, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSOL", "NM_CANDIDATO": "VINICIUS RAMOS LANÇAS", "QT_VOTOS_NOMINAIS_VALIDOS": 725, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "PSTU", "NM_CANDIDATO": "JOCEMIR ADENILSON DE SOUZA", "QT_VOTOS_NOMINAIS_VALIDOS": 424, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSTU"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "ANA PAULA DE SOUZA LIMA", "QT_VOTOS_NOMINAIS_VALIDOS": 148781, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "APARECIDA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 8568, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "CARLA SIMARA LUCIANA DA SILVA SALASÁRIO AYRES", "QT_VOTOS_NOMINAIS_VALIDOS": 39609, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "CONSTANTINO RODRIGUES DE FREITAS", "QT_VOTOS_NOMINAIS_VALIDOS": 5985, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "DANIEL LOCH GOMES", "QT_VOTOS_NOMINAIS_VALIDOS": 7354, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "FRANCISCO DE ASSIS NUNES", "QT_VOTOS_NOMINAIS_VALIDOS": 24252, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "KATIA MARIANO BATTISTI COLLELO", "QT_VOTOS_NOMINAIS_VALIDOS": 5730, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "LIROUS K YO FONSECA ÁVILA", "QT_VOTOS_NOMINAIS_VALIDOS": 7518, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "LUIZ CARLOS VIEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 5977, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "MAYARA ALINE STAHLER", "QT_VOTOS_NOMINAIS_VALIDOS": 3125, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "PEDRO FRANCISCO UCZAI", "QT_VOTOS_NOMINAIS_VALIDOS": 173531, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "RENÊ MARCOS MUNARO", "QT_VOTOS_NOMINAIS_VALIDOS": 7653, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PT", "NM_CANDIDATO": "ROGÉRIO SILVA PORTANOVA", "QT_VOTOS_NOMINAIS_VALIDOS": 2018, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "DILETA CORREA DA SILVA PEREZ", "QT_VOTOS_NOMINAIS_VALIDOS": 1357, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "DÉBORA ANGELICA PARISOTTO", "QT_VOTOS_NOMINAIS_VALIDOS": 22544, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "EDGAR LOPES DA COSTA NETO", "QT_VOTOS_NOMINAIS_VALIDOS": 2585, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "EDNILSON JOSE BENTO", "QT_VOTOS_NOMINAIS_VALIDOS": 3963, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "FRANCISCO DALMORA BURGARDT", "QT_VOTOS_NOMINAIS_VALIDOS": 2951, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "GABRIEL SELL RIBEIRO", "QT_VOTOS_NOMINAIS_VALIDOS": 4993, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "JAIRO ANTÔNIO GLANERT", "QT_VOTOS_NOMINAIS_VALIDOS": 2463, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "JEFERSON CARDOZO", "QT_VOTOS_NOMINAIS_VALIDOS": 1415, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "JOSIANE HEINECK DE PAULA", "QT_VOTOS_NOMINAIS_VALIDOS": 61, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "JOÃO RICARDO PADILHA SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 4960, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "MARISE TORMENA", "QT_VOTOS_NOMINAIS_VALIDOS": 206, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "NEWTON MENDES JUNIOR", "QT_VOTOS_NOMINAIS_VALIDOS": 1309, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "ROSANGELA CARMINATTI", "QT_VOTOS_NOMINAIS_VALIDOS": 2226, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "RUI GODINHO DA MOTA", "QT_VOTOS_NOMINAIS_VALIDOS": 6397, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "TATYANA PRICILA BORTOLAZ", "QT_VOTOS_NOMINAIS_VALIDOS": 621, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "THIAGO BOMEDIANO GARCIA DE OLIVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 313, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PTB", "NM_CANDIDATO": "ZAMIR KENNEDY HOSHI TEIXEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 1039, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PTB"}, {"SG_PARTIDO": "PV", "NM_CANDIDATO": "FERNANDA CRISTINA PEREIRA VAZ", "QT_VOTOS_NOMINAIS_VALIDOS": 1317, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "PV", "NM_CANDIDATO": "LUIZ ROBERTO DESCHAMPS", "QT_VOTOS_NOMINAIS_VALIDOS": 2003, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PT/PCDOB/PV"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "FELIPE SOLLER", "QT_VOTOS_NOMINAIS_VALIDOS": 139, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "MARCOS ALVES SOARES", "QT_VOTOS_NOMINAIS_VALIDOS": 234, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "MARIA MARGARETE PHILIPPI CECCONI", "QT_VOTOS_NOMINAIS_VALIDOS": 150, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "REINALDO HAAS", "QT_VOTOS_NOMINAIS_VALIDOS": 136, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "RICARDO BRETANHA SCHMIDT", "QT_VOTOS_NOMINAIS_VALIDOS": 234, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REDE", "NM_CANDIDATO": "TEREZA CRISTINA PEREIRA BARBOSA", "QT_VOTOS_NOMINAIS_VALIDOS": 589, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PSOL/REDE"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "ALMIR FERREIRA BITENCOURT", "QT_VOTOS_NOMINAIS_VALIDOS": 2406, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "CARLOS ROBERTO FELIPE", "QT_VOTOS_NOMINAIS_VALIDOS": 5401, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "CLAUDINEI MARQUES", "QT_VOTOS_NOMINAIS_VALIDOS": 39043, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "CYNTHIA MOTA ETCHANDY LIMA", "QT_VOTOS_NOMINAIS_VALIDOS": 5849, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "ELAINE CRISTINA CASAS FLORIANO", "QT_VOTOS_NOMINAIS_VALIDOS": 1779, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "GREYCE PAOLA LOPES SOARES", "QT_VOTOS_NOMINAIS_VALIDOS": 861, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "IZAELA VIEIRA DIAS BELLO", "QT_VOTOS_NOMINAIS_VALIDOS": 5467, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "JIAN PAULO CARDOSO", "QT_VOTOS_NOMINAIS_VALIDOS": 1474, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "JOSANGELA DA ROSA LOPES", "QT_VOTOS_NOMINAIS_VALIDOS": 180, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "JOÃO MARIA LIMA DO NASCIMENTO", "QT_VOTOS_NOMINAIS_VALIDOS": 404, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "LUCAS DE SOUZA ESMERALDINO", "QT_VOTOS_NOMINAIS_VALIDOS": 24275, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "NATAL DE FREITAS", "QT_VOTOS_NOMINAIS_VALIDOS": 653, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "ONIR MOCELLIN", "QT_VOTOS_NOMINAIS_VALIDOS": 23541, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "PAULO HENRIQUE NOBREGA CORAL", "QT_VOTOS_NOMINAIS_VALIDOS": 1164, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "ROGÉRIO DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 3368, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "REPUBLICANOS", "NM_CANDIDATO": "RUTINÉIA FONSECA QUINZEN KOPP", "QT_VOTOS_NOMINAIS_VALIDOS": 1097, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "REPUBLICANOS"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "ABEL BICHESKI", "QT_VOTOS_NOMINAIS_VALIDOS": 647, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "ARNALDO THOMAZ ALMEIDA LOVATEL", "QT_VOTOS_NOMINAIS_VALIDOS": 29, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "CARLOS HENRIQUE DE MELO", "QT_VOTOS_NOMINAIS_VALIDOS": 453, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "IVACI SILVEIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 119, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "JOSCELITO NOVAIS DA CRUZ", "QT_VOTOS_NOMINAIS_VALIDOS": 1134, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "MANOEL DA SILVA GUIMARÃES", "QT_VOTOS_NOMINAIS_VALIDOS": 941, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "MARCOS BOETTCHER", "QT_VOTOS_NOMINAIS_VALIDOS": 1043, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "MARIZANE FERNANDES RIBEIRO", "QT_VOTOS_NOMINAIS_VALIDOS": 39, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "OSVALDO OLAVIO MAFRA", "QT_VOTOS_NOMINAIS_VALIDOS": 4729, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "PRICYLLA DA COSTA BIANCHI", "QT_VOTOS_NOMINAIS_VALIDOS": 262, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "SUELLEN DAYANE RAMOS", "QT_VOTOS_NOMINAIS_VALIDOS": 38, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "SOLIDARIEDADE", "NM_CANDIDATO": "TAISE BODEMÜLLER", "QT_VOTOS_NOMINAIS_VALIDOS": 750, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "SOLIDARIEDADE"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "ADILSON SABATKE", "QT_VOTOS_NOMINAIS_VALIDOS": 2952, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "CAIO CESAR TOKARSKI", "QT_VOTOS_NOMINAIS_VALIDOS": 47758, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "CASSIANO GONÇALVES UCKER", "QT_VOTOS_NOMINAIS_VALIDOS": 6789, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "EDMILSON CARLOS PEREIRA JUNIOR", "QT_VOTOS_NOMINAIS_VALIDOS": 43396, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "FABIO LUIZ SCHIOCHET FILHO", "QT_VOTOS_NOMINAIS_VALIDOS": 51824, "STATUS_SIMPLIFICADO": "ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "GRAZIELA DOS SANTOS", "QT_VOTOS_NOMINAIS_VALIDOS": 1655, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "HAZAEL TÉRCIO DA COSTA BATISTA", "QT_VOTOS_NOMINAIS_VALIDOS": 3246, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "JANE STEFENN", "QT_VOTOS_NOMINAIS_VALIDOS": 5598, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "JOSE OTAVIO CALIARI FILHO", "QT_VOTOS_NOMINAIS_VALIDOS": 4933, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "LUCIANO PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 20057, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "MARCIO JOSE GONÇALVES", "QT_VOTOS_NOMINAIS_VALIDOS": 27017, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "MARIA ANGELICA DA SILVA", "QT_VOTOS_NOMINAIS_VALIDOS": 1122, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "MARIA FERNANDA SANTIAGO DE ANDRADE LIMA BARATA", "QT_VOTOS_NOMINAIS_VALIDOS": 1070, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "PAULO SÉRGIO FERES ALVES", "QT_VOTOS_NOMINAIS_VALIDOS": 2720, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "RICARDO JOÃO PELUSO ALBA", "QT_VOTOS_NOMINAIS_VALIDOS": 48904, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UNIÃO", "NM_CANDIDATO": "ROSELI MARIA DA SILVA PEREIRA", "QT_VOTOS_NOMINAIS_VALIDOS": 4068, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "PP/UNIÃO"}, {"SG_PARTIDO": "UP", "NM_CANDIDATO": "JÚLIA ANDRADE EW", "QT_VOTOS_NOMINAIS_VALIDOS": 3370, "STATUS_SIMPLIFICADO": "NÃO ELEITO", "AGREMIACAO": "UP"}];
+    const NUM_CADEIRAS   = 16;
+    const RS_POR_VOTO    = 10.66;
+    const ALVO_AGREM     = "PSB";
+
+    // --------------------------------
+    // Helpers numéricos
+    // --------------------------------
+    function parseNumeroBrToFloat(valor) {
+        if (valor === null || valor === undefined) return 0;
+        if (typeof valor === "number") return valor;
+        let s = String(valor).trim();
+        if (!s) return 0;
+        s = s.replace(/\./g, "").replace(/,/g, ".");
+        const n = parseFloat(s);
+        return isNaN(n) ? 0 : n;
+    }
+
+    function formatNumeroBr(valor) {
+        const num = parseNumeroBrToFloat(valor);
+        return num.toLocaleString("pt-BR");
+    }
+
+    function formatMoedaBr(valor) {
+        const num = parseNumeroBrToFloat(valor);
+        return num.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+            maximumFractionDigits: 0
+        });
+    }
+
+    // Lista de "meu índio" (deputados foco)
+    const INDIOS = [
+        "ANTONIO IDILVAN DE LIMA ALENCAR",
+        "JOSE NOBRE GUIMARAES",
+        "LUIZIANNE DE OLIVEIRA LINS",
+        "MARCOS ROBÉRIO RIBEIRO MONTEIRO",
+        "CARLOS MAURO BENEVIDES FILHO",
+        "ANDRÉ PEIXOTO FIGUEIREDO LIMA",
+        "EDUARDO HENRIQUE MAIA BISMARCK",
+        "JOSE AIRTON FELIX CIRILO DA SILVA",
+        "JOSE LEONIDAS DE MENEZES CRISTINO",
+        "ANA PAULA BRANDÃO DA SILVA FARIAS",
+        "INACIO FRANCISCO DE ASSIS NUNES ARRUDA",
+        "GABRIEL LIMA DE AGUIAR",
+        "JOSÉ ARNON CRUZ BEZERRA DE MENEZES",
+        "ADAIL FERNANDES VIEIRA JUNIOR",
+        "ADELITTA MONTEIRO NUNES",
+        "JOAO ALFREDO TELLES MELO",
+        "FRANCISCO NILSON ALVES DINIZ",
+        "MORONI BING TORGAN",
+        "JULIO BRIZZI NETO",
+        "AILTON CLAÉCIO LOPES DANTAS",
+        "ANNA KARINA CAVALCANTE DE OLIVEIRA",
+        "JOSÉ DENÍSIO PINHEIRO",
+        "ANA LIDIA RODRIGUES LIMA",
+        "FRANCISCO ANTONIO PEREIRA GOMES",
+        "MARIA DE LOURDES PAZ FELIX",
+        "MARIA DAS GRAÇAS COSTA",
+        "MARIA DO ROSARIO RAMALHO GARCIA",
+        "MAYA ELI SOUSA LIMA",
+        "FRANCISCO ANTONIO FERREIRA LOPES"
+    ];
+
+    // Detalhes dos "índios"
+    const INDIO_DETAILS = {
+        "ANTONIO IDILVAN DE LIMA ALENCAR": {
+            nome: "ANTONIO IDILVAN DE LIMA ALENCAR",
+            estado: "CE",
+            votos: 187433,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/idilvanalencar",
+            seguidoresInstagram: 116000,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1419000",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "JOSE NOBRE GUIMARAES": {
+            nome: "JOSE NOBRE GUIMARAES",
+            estado: "CE",
+            votos: 183136,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/guima.pt/",
+            seguidoresInstagram: 92300,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "2047212",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "LUIZIANNE DE OLIVEIRA LINS": {
+            nome: "LUIZIANNE DE OLIVEIRA LINS",
+            estado: "CE",
+            votos: 182232,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/luiziannelinspt/",
+            seguidoresInstagram: 139000,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "2309946",
+            posicaoPartido: "2",
+            conflitosInternos: "Não informado"
+        },
+        "MARCOS ROBÉRIO RIBEIRO MONTEIRO": {
+            nome: "MARCOS ROBÉRIO RIBEIRO MONTEIRO",
+            estado: "CE",
+            votos: 151030,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/dep.roberiomonteiro",
+            seguidoresInstagram: 49800,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1212794",
+            posicaoPartido: "2",
+            conflitosInternos: "Não informado"
+        },
+        "CARLOS MAURO BENEVIDES FILHO": {
+            nome: "CARLOS MAURO BENEVIDES FILHO",
+            estado: "CE",
+            votos: 135038,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/mauro_benevidesfilho",
+            seguidoresInstagram: 103000,
+            cargoEstadual: "MEMBRO DO DIRETÓRIO ESTADUAL",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1525066",
+            posicaoPartido: "3",
+            conflitosInternos: "Não informado"
+        },
+        "ANDRÉ PEIXOTO FIGUEIREDO LIMA": {
+            nome: "ANDRÉ PEIXOTO FIGUEIREDO LIMA",
+            estado: "CE",
+            votos: 111886,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/depandrefigueiredo",
+            seguidoresInstagram: 51000,
+            cargoEstadual: "PRESIDENTE",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1358691",
+            posicaoPartido: "4",
+            conflitosInternos: "Não informado"
+        },
+        "EDUARDO HENRIQUE MAIA BISMARCK": {
+            nome: "EDUARDO HENRIQUE MAIA BISMARCK",
+            estado: "CE",
+            votos: 102287,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/eduardobismarckce",
+            seguidoresInstagram: 55300,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1322347",
+            posicaoPartido: "5",
+            conflitosInternos: "Não informado"
+        },
+        "JOSE AIRTON FELIX CIRILO DA SILVA": {
+            nome: "JOSE AIRTON FELIX CIRILO DA SILVA",
+            estado: "CE",
+            votos: 82274,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/joseairtoncirilo",
+            seguidoresInstagram: 39400,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1799964",
+            posicaoPartido: "3",
+            conflitosInternos: "Não informado"
+        },
+        "JOSE LEONIDAS DE MENEZES CRISTINO": {
+            nome: "JOSE LEONIDAS DE MENEZES CRISTINO",
+            estado: "CE",
+            votos: 74866,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/leonidas.cristino",
+            seguidoresInstagram: 21400,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "988983",
+            posicaoPartido: "6",
+            conflitosInternos: "Não informado"
+        },
+        "ANA PAULA BRANDÃO DA SILVA FARIAS": {
+            nome: "ANA PAULA BRANDÃO DA SILVA FARIAS",
+            estado: "CE",
+            votos: 49411,
+            partido: "PDT",
+            partidoAtual: "PODE",
+            perfilInstagram: "https://www.instagram.com/enfermeiraanapaula",
+            seguidoresInstagram: 81000,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "270001",
+            posicaoPartido: "7",
+            conflitosInternos: "Não informado"
+        },
+        "INACIO FRANCISCO DE ASSIS NUNES ARRUDA": {
+            nome: "INACIO FRANCISCO DE ASSIS NUNES ARRUDA",
+            estado: "CE",
+            votos: 47672,
+            partido: "PC do B",
+            partidoAtual: "PC do B",
+            perfilInstagram: "https://www.instagram.com/inacioarruda_/",
+            seguidoresInstagram: 11200,
+            cargoEstadual: "MEMBRO DO PLENO",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "3063182",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "GABRIEL LIMA DE AGUIAR": {
+            nome: "GABRIEL LIMA DE AGUIAR",
+            estado: "CE",
+            votos: 38277,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/gabrielbiologia",
+            seguidoresInstagram: 165000,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "194659",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "JOSÉ ARNON CRUZ BEZERRA DE MENEZES": {
+            nome: "JOSÉ ARNON CRUZ BEZERRA DE MENEZES",
+            estado: "CE",
+            votos: 37057,
+            partido: "PDT",
+            partidoAtual: "PSB",
+            perfilInstagram: "https://www.instagram.com/arnonbezerraoficial/",
+            seguidoresInstagram: 40300,
+            cargoEstadual: "MEMBRO - TITULAR DO DIRETÓRIO ESTADUAL",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1506086",
+            posicaoPartido: "8",
+            conflitosInternos: "Não informado"
+        },
+        "ADAIL FERNANDES VIEIRA JUNIOR": {
+            nome: "ADAIL FERNANDES VIEIRA JUNIOR",
+            estado: "CE",
+            votos: 26456,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/vereadoradailjr",
+            seguidoresInstagram: 28900,
+            cargoEstadual: "MEMBRO DO DIRETÓRIO ESTADUAL",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "272035,41",
+            posicaoPartido: "9",
+            conflitosInternos: "Não informado"
+        },
+        "ADELITTA MONTEIRO NUNES": {
+            nome: "ADELITTA MONTEIRO NUNES",
+            estado: "CE",
+            votos: 20806,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/adelitamonteiro",
+            seguidoresInstagram: 43400,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "234114,21",
+            posicaoPartido: "2",
+            conflitosInternos: "Não informado"
+        },
+        "JOAO ALFREDO TELLES MELO": {
+            nome: "JOAO ALFREDO TELLES MELO",
+            estado: "CE",
+            votos: 18843,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/joaoalfredotellesmelo",
+            seguidoresInstagram: 14600,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "253544,59",
+            posicaoPartido: "3",
+            conflitosInternos: "Não informado"
+        },
+        "FRANCISCO NILSON ALVES DINIZ": {
+            nome: "FRANCISCO NILSON ALVES DINIZ",
+            estado: "CE",
+            votos: 18331,
+            partido: "PDT",
+            partidoAtual: "PSB",
+            perfilInstagram: "https://www.instagram.com/drnilsondiniz",
+            seguidoresInstagram: 14600,
+            cargoEstadual: "MEMBRO - TITULAR DO DIRETÓRIO ESTADUAL",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "165545,07",
+            posicaoPartido: "10",
+            conflitosInternos: "Não informado"
+        },
+        "MORONI BING TORGAN": {
+            nome: "MORONI BING TORGAN",
+            estado: "CE",
+            votos: 17582,
+            partido: "CIDADANIA",
+            partidoAtual: "CIDADANIA",
+            perfilInstagram: "https://www.instagram.com/moronitorgan",
+            seguidoresInstagram: 11200,
+            cargoEstadual: "VICE-PRESIDENTE",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "2176493,64",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "JULIO BRIZZI NETO": {
+            nome: "JULIO BRIZZI NETO",
+            estado: "CE",
+            votos: 17320,
+            partido: "PDT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/juliobrizzi",
+            seguidoresInstagram: 35500,
+            cargoEstadual: "VOGAL",
+            cargoMunicipal: "MEMBRO DO DIRETÓRIO",
+            recursosNecessarios: "238.567,30",
+            posicaoPartido: "11",
+            conflitosInternos: "Não informado"
+        },
+        "AILTON CLAÉCIO LOPES DANTAS": {
+            nome: "AILTON CLAÉCIO LOPES DANTAS",
+            estado: "CE",
+            votos: 16052,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/ailtonlopespsol/?hl=pt",
+            seguidoresInstagram: 18100,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "222519,15",
+            posicaoPartido: "4",
+            conflitosInternos: "Não informado"
+        },
+        "ANNA KARINA CAVALCANTE DE OLIVEIRA": {
+            nome: "ANNA KARINA CAVALCANTE DE OLIVEIRA",
+            estado: "CE",
+            votos: 9512,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/prof.annakarina",
+            seguidoresInstagram: 13600,
+            cargoEstadual: "MEMBRO DIRETÓRIO",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "137257,01",
+            posicaoPartido: "5",
+            conflitosInternos: "Não informado"
+        },
+        "JOSÉ DENÍSIO PINHEIRO": {
+            nome: "JOSÉ DENÍSIO PINHEIRO",
+            estado: "CE",
+            votos: 8085,
+            partido: "PSB",
+            partidoAtual: "PSDB",
+            perfilInstagram: "https://www.instagram.com/denisiopinheiro",
+            seguidoresInstagram: 1534,
+            cargoEstadual: "MEMBRO",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "1149746,86",
+            posicaoPartido: "2",
+            conflitosInternos: "Não informado"
+        },
+        "ANA LIDIA RODRIGUES LIMA": {
+            nome: "ANA LIDIA RODRIGUES LIMA",
+            estado: "CE",
+            votos: 7072,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/rllidia/?hl=hr",
+            seguidoresInstagram: 2796,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "148475,57",
+            posicaoPartido: "6",
+            conflitosInternos: "Não informado"
+        },
+        "FRANCISCO ANTONIO PEREIRA GOMES": {
+            nome: "FRANCISCO ANTONIO PEREIRA GOMES",
+            estado: "CE",
+            votos: 6571,
+            partido: "AVANTE",
+            partidoAtual: "AVANTE",
+            perfilInstagram: "-",
+            seguidoresInstagram: 0,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "129970",
+            posicaoPartido: "1",
+            conflitosInternos: "Não informado"
+        },
+        "MARIA DE LOURDES PAZ FELIX": {
+            nome: "MARIA DE LOURDES PAZ FELIX",
+            estado: "CE",
+            votos: 5358,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/lourdinhafelixpt",
+            seguidoresInstagram: 2326,
+            cargoEstadual: "Sindicato correios estadual",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "65500,3",
+            posicaoPartido: "5",
+            conflitosInternos: "Não informado"
+        },
+        "MARIA DAS GRAÇAS COSTA": {
+            nome: "MARIA DAS GRAÇAS COSTA",
+            estado: "CE",
+            votos: 5264,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/graca.costa.1314",
+            seguidoresInstagram: 2389,
+            cargoEstadual: "MEMBRO DO DIRETÓRIO",
+            cargoMunicipal: "DIRIGENTE CUT",
+            recursosNecessarios: "507289,5",
+            posicaoPartido: "6",
+            conflitosInternos: "Não informado"
+        },
+        "MARIA DO ROSARIO RAMALHO GARCIA": {
+            nome: "MARIA DO ROSARIO RAMALHO GARCIA",
+            estado: "CE",
+            votos: 4964,
+            partido: "PDT",
+            partidoAtual: "PDT",
+            perfilInstagram: "https://www.instagram.com/rosaniaveterinaria/reels",
+            seguidoresInstagram: 13600,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "58117,47",
+            posicaoPartido: "12",
+            conflitosInternos: "Não informado"
+        },
+        "MAYA ELI SOUSA LIMA": {
+            nome: "MAYA ELI SOUSA LIMA",
+            estado: "CE",
+            votos: 4111,
+            partido: "PSOL",
+            partidoAtual: "PSOL",
+            perfilInstagram: "https://www.instagram.com/mayaelliz",
+            seguidoresInstagram: 6532,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "SUPLENTE DIRETÓRIO",
+            recursosNecessarios: "70231,29",
+            posicaoPartido: "7",
+            conflitosInternos: "Não informado"
+        },
+        "FRANCISCO ANTONIO FERREIRA LOPES": {
+            nome: "FRANCISCO ANTONIO FERREIRA LOPES",
+            estado: "CE",
+            votos: 3835,
+            partido: "PT",
+            partidoAtual: "PT",
+            perfilInstagram: "https://www.instagram.com/kimlopes1323",
+            seguidoresInstagram: 2047,
+            cargoEstadual: "Sem cargo",
+            cargoMunicipal: "Sem cargo",
+            recursosNecessarios: "267181,5",
+            posicaoPartido: "7",
+            conflitosInternos: "Não informado"
+        }
+    };
+
+    const ajustesAgrem = {};
+
+    const candidatos = candidatosRaw.map(function(c) {
+        return {
+            nome: c.NM_CANDIDATO,
+            votos: c.QT_VOTOS_NOMINAIS_VALIDOS,
+            partidoOriginal: c.SG_PARTIDO,
+            partidoAtual: c.SG_PARTIDO,
+            agreOriginal: c.AGREMIACAO,
+            agreAtual: c.AGREMIACAO,
+            status: c.STATUS_SIMPLIFICADO || "NÃO ELEITO"
+        };
+    });
+
+    function renderListas() {
+        const listaPsbEleitos = document.getElementById("lista-psb-eleitos");
+        const listaPsbNaoEleitos = document.getElementById("lista-psb-nao-eleitos");
+        const listaOutrosEleitos = document.getElementById("lista-outros-eleitos");
+        const listaOutrosNaoEleitos = document.getElementById("lista-outros-nao-eleitos");
+
+        listaPsbEleitos.innerHTML = "";
+        listaPsbNaoEleitos.innerHTML = "";
+        listaOutrosEleitos.innerHTML = "";
+        listaOutrosNaoEleitos.innerHTML = "";
+
+        const ordenados = candidatos.slice().sort(function(a, b) {
+            return b.votos - a.votos;
+        });
+
+        // Deputados federais (simulador principal)
+        ordenados.forEach(function(c) {
+            const li = document.createElement("li");
+            li.classList.add(c.status === "ELEITO" ? "status-eleito" : "status-nao-eleito");
+
+            const rotuloPartido = c.partidoAtual;
+            const texto = c.nome + " — " + c.votos.toLocaleString("pt-BR") +
+                          " votos (" + rotuloPartido + ", " + c.status + ")";
+
+            const spanTexto = document.createElement("span");
+            spanTexto.textContent = texto;
+            li.appendChild(spanTexto);
+
+            const badgeRow = document.createElement("div");
+            badgeRow.classList.add("badge-row");
+
+            if (INDIOS.includes(c.nome)) {
+                li.classList.add("cand-indio");
+                const badgeInfo = document.createElement("span");
+                badgeInfo.classList.add("indio-badge");
+                badgeInfo.textContent = "✅ info";
+                badgeInfo.onclick = function(ev) {
+                    ev.stopPropagation();
+                    openIndioInfo(c.nome);
+                };
+                badgeRow.appendChild(badgeInfo);
+            }
+
+            if (badgeRow.childNodes.length > 0) {
+                li.appendChild(badgeRow);
+            }
+
+            li.onclick = function() { onClickCandidato(c); };
+
+            const isAlvo = (c.partidoAtual === ALVO_AGREM);
+
+            if (isAlvo && c.status === "ELEITO") {
+                listaPsbEleitos.appendChild(li);
+            } else if (isAlvo && c.status !== "ELEITO") {
+                listaPsbNaoEleitos.appendChild(li);
+            } else if (!isAlvo && c.status === "ELEITO") {
+                listaOutrosEleitos.appendChild(li);
+            } else {
+                listaOutrosNaoEleitos.appendChild(li);
+            }
+        });
+    }
+
+    function aplicaAjuste(antes, depois, votos) {
+        if (antes) {
+            if (!ajustesAgrem[antes]) ajustesAgrem[antes] = 0;
+            ajustesAgrem[antes] -= votos;
+        }
+        if (depois) {
+            if (!ajustesAgrem[depois]) ajustesAgrem[depois] = 0;
+            ajustesAgrem[depois] += votos;
+        }
+    }
+
+    function onClickCandidato(c) {
+        const antesAgre = c.agreAtual;
+
+        if (c.partidoAtual === ALVO_AGREM) {
+            if (c.partidoOriginal && c.partidoOriginal !== ALVO_AGREM) {
+                c.partidoAtual = c.partidoOriginal;
+                c.agreAtual = c.agreOriginal;
+            } else {
+                c.partidoAtual = "OUTROS";
+                c.agreAtual = null;
+            }
+        } else {
+            c.partidoAtual = ALVO_AGREM;
+            c.agreAtual = ALVO_AGREM;
+        }
+
+        const depoisAgre = c.agreAtual;
+        aplicaAjuste(antesAgre, depoisAgre, c.votos);
+
+        renderListas();
+        updateChart();
+    }
+
+    function getVotosAtualPorAgrem() {
+        const votosAtual = {};
+        partidosLabels.forEach(function(label, idx) {
+            const base = votosBase[idx];
+            const adj  = ajustesAgrem[label] || 0;
+            let v = base + adj;
+            if (v < 0) v = 0;
+            votosAtual[label] = v;
+        });
+        return votosAtual;
+    }
+
+    function distribuirCadeirasJS(votosAtual, labels, numCadeiras) {
+        const partidos = labels.slice();
+        const votos = partidos.map(function(p) {
+            const v = votosAtual[p] || 0;
+            return v < 0 ? 0 : v;
+        });
+
+        const totalVotos = votos.reduce(function(a, b) { return a + b; }, 0);
+        const QE = numCadeiras > 0 ? Math.floor(totalVotos / numCadeiras) : 0;
+
+        const cadeiras = new Array(partidos.length).fill(0);
+        const qp = votos.map(function(v) {
+            return QE > 0 ? Math.floor(v / QE) : 0;
+        });
+
+        for (let i = 0; i < partidos.length; i++) {
+            cadeiras[i] = qp[i];
+        }
+
+        let totalC = cadeiras.reduce(function(a, b) { return a + b; }, 0);
+        const sobras = new Array(partidos.length).fill(0);
+        let ultimaMedia = null;
+
+        if (totalVotos === 0 || partidos.length === 0) {
+            return { partidos, votos, qp, cadeiras, sobras, QE, ultimaMedia: 0 };
+        }
+
+        while (totalC < numCadeiras) {
+            let bestIdx = -1;
+            let bestMedia = -1;
+            for (let i = 0; i < partidos.length; i++) {
+                const media = votos[i] / (cadeiras[i] + 1);
+                if (media > bestMedia) {
+                    bestMedia = media;
+                    bestIdx = i;
+                }
+            }
+            if (bestIdx === -1) break;
+            ultimaMedia = bestMedia;
+            cadeiras[bestIdx] += 1;
+            sobras[bestIdx] += 1;
+            totalC += 1;
+        }
+
+        return { partidos, votos, qp, cadeiras, sobras, QE, ultimaMedia };
+    }
+
+    function calcularFaltamNovaCadeira(dist) {
+        const faltam = {};
+        const qMinAtual = dist.ultimaMedia || 0;
+        dist.partidos.forEach(function(p, i) {
+            const denom = dist.cadeiras[i] + 1;
+            const alvo = qMinAtual * denom;
+            const diff = alvo - dist.votos[i];
+            faltam[p] = diff > 0 ? Math.floor(diff) + 1 : 0;
+        });
+        return { faltam, qMinAtual };
+    }
+
+    function openIndioInfo(nome) {
+        const data = INDIO_DETAILS[nome];
+        if (!data) return;
+
+        const votos = parseNumeroBrToFloat(data.votos);
+        const recursos = parseNumeroBrToFloat(data.recursosNecessarios);
+
+        let votosPorRealText = "—";
+        if (data.votosPorReal) {
+            votosPorRealText = data.votosPorReal;
+        } else if (votos > 0 && recursos > 0) {
+            const ratio = votos / recursos;
+            votosPorRealText = ratio.toLocaleString("pt-BR", {
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            });
+        }
+
+        let cargoEstadual = data.cargoEstadual || "";
+        if (cargoEstadual.trim() === "-" || cargoEstadual.trim() === "") {
+            cargoEstadual = "Sem cargo";
+        }
+
+        let cargoMunicipal = data.cargoMunicipal || "";
+        if (cargoMunicipal.trim() === "-" || cargoMunicipal.trim() === "") {
+            cargoMunicipal = "Sem cargo";
+        }
+
+        document.getElementById("indio-nome").textContent = data.nome || nome;
+        document.getElementById("indio-estado").textContent = data.estado || "";
+        document.getElementById("indio-votos").textContent = formatNumeroBr(votos);
+        document.getElementById("indio-partido").textContent = data.partido || "";
+        document.getElementById("indio-partido-atual").textContent = data.partidoAtual || "";
+
+        const instaSpan = document.getElementById("indio-instagram");
+        instaSpan.innerHTML = "";
+        if (data.perfilInstagram && data.perfilInstagram !== "-" && data.perfilInstagram !== "Não encontrado") {
+            const raw = data.perfilInstagram.trim();
+            const hasProtocol = raw.startsWith("http://") || raw.startsWith("https://");
+            const isHandle = raw.startsWith("@");
+            let url = raw;
+
+            if (!hasProtocol) {
+                if (isHandle) {
+                    url = "https://www.instagram.com/" + raw.replace(/^@/, "");
+                } else {
+                    if (raw.includes("instagram.com")) {
+                        url = "https://" + raw.replace(/^https?:\/\//, "");
+                    } else {
+                        url = "https://www.instagram.com/" + raw;
+                    }
+                }
+            }
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = raw;
+            instaSpan.appendChild(a);
+        } else {
+            instaSpan.textContent = "—";
+        }
+
+        document.getElementById("indio-seguidores").textContent = formatNumeroBr(data.seguidoresInstagram || 0);
+        document.getElementById("indio-estadual").textContent = cargoEstadual;
+        document.getElementById("indio-municipal").textContent = cargoMunicipal;
+        document.getElementById("indio-recursos").textContent = formatMoedaBr(data.recursosNecessarios);
+        document.getElementById("indio-posicao").textContent = data.posicaoPartido || "";
+        document.getElementById("indio-votos-por-real").textContent = votosPorRealText;
+        document.getElementById("indio-conflitos").textContent = data.conflitosInternos || "Não informado";
+        document.getElementById("indio-cargo").textContent = data.cargo || "";
+        document.getElementById("indio-situacao").textContent = data.situacao || "";
+        document.getElementById("indio-municipio").textContent = data.municipio || "";
+
+        const overlay = document.getElementById("indio-modal-overlay");
+        overlay.style.display = "flex";
+    }
+
+    function fecharIndioInfo() {
+        const overlay = document.getElementById("indio-modal-overlay");
+        overlay.style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const overlay = document.getElementById("indio-modal-overlay");
+        const btnFechar = document.getElementById("indio-fechar");
+        if (btnFechar) {
+            btnFechar.onclick = function(ev) {
+                ev.stopPropagation();
+                fecharIndioInfo();
+            };
+        }
+        if (overlay) {
+            overlay.onclick = function(ev) {
+                if (ev.target === overlay) {
+                    fecharIndioInfo();
+                }
+            };
+        }
+    });
+
+    const ctx = document.getElementById("chart-interativo").getContext("2d");
+    const highlightLabel = ALVO_AGREM;
+
+    const votosInicialPorAgrem = getVotosAtualPorAgrem();
+    const distInicial = distribuirCadeirasJS(votosInicialPorAgrem, partidosLabels, NUM_CADEIRAS);
+    const faltamInicial = calcularFaltamNovaCadeira(distInicial);
+
+    const labelsComCadeirasInicial = distInicial.partidos.map(function(p, i) {
+        return p + " (" + distInicial.cadeiras[i] + ")";
+    });
+
+    const chartData = {
+        labels: labelsComCadeirasInicial,
+        datasets: [
+            {
+                label: "Votos atuais",
+                data: distInicial.votos.slice(),
+                backgroundColor: "#4E79A7",
+                borderColor: "#111827",
+                borderWidth: 1.2,
+                borderRadius: 4,
+                maxBarThickness: 60
+            },
+            {
+                label: "Votos necessários para tomar a última cadeira",
+                data: distInicial.partidos.map(function(p) {
+                    return faltamInicial.faltam[p] || 0;
+                }),
+                backgroundColor: "#F28E2B",
+                borderColor: "#111827",
+                borderWidth: 1.2,
+                borderRadius: 4,
+                maxBarThickness: 60
+            }
+        ]
+    };
+
+    const chartOptions = {
+        responsive: true,
+        scales: {
+            x: {
+                stacked: true,
+                ticks: {
+                    callback: function(value, index) {
+                        const label = this.getLabelForValue(index);
+                        if (label.includes(highlightLabel)) {
+                            return "⟦ " + label + " ⟧";
+                        }
+                        return label;
+                    }
+                },
+                categoryPercentage: 0.9,
+                barPercentage: 0.85
+            },
+            y: {
+                stacked: true,
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: "Votos"
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: "top"
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const v = context.parsed.y || 0;
+                        return context.dataset.label + ": " + v.toLocaleString("pt-BR");
+                    }
+                }
+            }
+        }
+    };
+
+    const chart = new Chart(ctx, {
+        type: "bar",
+        data: chartData,
+        options: chartOptions
+    });
+
+    const idxAlvo = partidosLabels.indexOf(ALVO_AGREM);
+    const votosBaseAlvo = idxAlvo >= 0 ? votosBase[idxAlvo] : 0;
+
+    function calcularDinheiro(votos) {
+        return votos * RS_POR_VOTO;
+    }
+
+    const ctxMoney = document.getElementById("chart-dinheiro").getContext("2d");
+
+    const moneyChart = new Chart(ctxMoney, {
+        type: "bar",
+        data: {
+            labels: ["Situação atual", "Nova configuração"],
+            datasets: [{
+                label: "Recursos estimados (R$)",
+                data: [
+                    calcularDinheiro(votosBaseAlvo),
+                    calcularDinheiro(votosBaseAlvo)
+                ],
+                backgroundColor: ["#22c55e", "#f97316"],
+                borderColor: "#111827",
+                borderWidth: 1.2,
+                borderRadius: 4,
+                maxBarThickness: 65
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    categoryPercentage: 0.7,
+                    barPercentage: 0.8
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL",
+                                maximumFractionDigits: 0
+                            });
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: "Fundo Partidário estimado (R$)"
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const v = context.parsed.y || 0;
+                            return context.dataset.label + ": " + v.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL",
+                                maximumFractionDigits: 0
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    function updateChart() {
+        const votosAtualPorAgrem = getVotosAtualPorAgrem();
+        const dist = distribuirCadeirasJS(votosAtualPorAgrem, partidosLabels, NUM_CADEIRAS);
+        const faltamInfo = calcularFaltamNovaCadeira(dist);
+
+        const labelsComCadeiras = dist.partidos.map(function(p, i) {
+            return p + " (" + dist.cadeiras[i] + ")";
+        });
+
+        chart.data.labels = labelsComCadeiras;
+        chart.data.datasets[0].data = dist.votos.slice();
+        chart.data.datasets[1].data = dist.partidos.map(function(p) {
+            return faltamInfo.faltam[p] || 0;
+        });
+        chart.update();
+
+        const votosAtualAlvo = votosAtualPorAgrem[ALVO_AGREM] || 0;
+        moneyChart.data.datasets[0].data[1] = calcularDinheiro(votosAtualAlvo);
+        moneyChart.update();
+    }
+
+    renderListas();
+    updateChart();
+</script>
+
+</body>
+</html>
